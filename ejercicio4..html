@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pseudoclases en Enlaces</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f2f5;
+    padding: 40px;
+}
+
+/* TITULOS */
+
+h1{
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+h2{
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+/* PSEUDOCLASES */
+
+a:link{
+    color: navy;
+    text-decoration: none;
+}
+
+a:visited{
+    color: gray;
+}
+
+a:hover{
+    color: orange;
+    text-decoration: underline;
+}
+
+a:focus{
+    outline: 2px dashed blue;
+}
+
+a:active{
+    color: red;
+}
+
+/* ENLACE LLAMATIVO */
+
+.llamativo:link{
+
+    color: white;
+    background-color: purple;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+
+}
+
+.llamativo:hover{
+
+    background-color: darkmagenta;
+    color: yellow;
+
+}
+
+.llamativo:active{
+
+    background-color: darkred;
+    color: white;
+
+}
+
+/* ENLACE PERSONALIZADO */
+
+.mienlace{
+
+    display: inline-block;
+
+}
+
+.mienlace:link{
+
+    color: white;
+    background: linear-gradient(135deg,#e0c97f,#c8a84b);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(244,201,127,0.5);
+    transition: 0.3s;
+
+}
+
+.mienlace:hover{
+
+    background: linear-gradient(135deg,#1a1a2e,#0f3460);
+    transform: translateY(-2px);
+    color: white;
+
+}
+
+.mienlace:visited{
+
+    background: linear-gradient(135deg,#7f8c8d,#5d6d7e);
+
+}
+
+/* TABLA */
+
+.tabla{
+
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+
+}
+
+.tabla th{
+
+    background: #1a1a2e;
+    color: white;
+    padding: 12px;
+
+}
+
+.tabla td{
+
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+
+}
+
+.tabla tr:nth-child(even){
+
+    background: #e8f4f8;
+
+}
+
+/* CONTENEDOR */
+
+.enlaces{
+
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+
+}
+
+/* ETIQUETAS */
+
+.label-enlace{
+
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Pseudoclases en Enlaces</h1>
+
+<h2>Nombre: Zambrano Palacios Jandry</h2>
+
+<h2>
+Pasa el mouse, haz click y navega con TAB para ver los efectos.
+</h2>
+
+<table class="tabla">
+
+<tr>
+
+<th>Pseudoclase</th>
+<th>¿Cuándo se activa?</th>
+<th>Efecto aplicado</th>
+
+</tr>
+
+<tr>
+
+<td><code>a:link</code></td>
+<td>Estado inicial del enlace</td>
+<td>Color azul oscuro</td>
+
+</tr>
+
+<tr>
+
+<td><code>a:visited</code></td>
+<td>Enlace ya visitado</td>
+<td>Color gris</td>
+
+</tr>
+
+<tr>
+
+<td><code>a:hover</code></td>
+<td>Mouse encima</td>
+<td>Naranja + subrayado</td>
+
+</tr>
+
+<tr>
+
+<td><code>a:focus</code></td>
+<td>Tecla TAB del teclado</td>
+<td>Borde punteado azul</td>
+
+</tr>
+
+<tr>
+
+<td><code>a:active</code></td>
+<td>Al hacer click</td>
+<td>Color rojo</td>
+
+</tr>
+
+</table>
+
+<div class="enlaces">
+
+<div>
+
+<div class="label-enlace">
+Enlace 1 Básico
+</div>
+
+<a href="https://www.youtube.com/" target="_blank">
+Enlace básico
+</a>
+
+</div>
+
+<div>
+
+<div class="label-enlace">
+Enlace 2 Llamativo
+</div>
+
+<a href="https://moodle.pucese.edu.ec/mod/assign/view.php?id=22677&action=editsubmission"
+class="llamativo" target="_blank">
+
+Enlace llamativo
+
+</a>
+
+</div>
+
+<div>
+
+<div class="label-enlace">
+Enlace 3 - Mi nombre
+</div>
+
+<a href="#" class="mienlace">
+
+Mi nombre es: Zambrano Palacios Jandry
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 6 - Galería Flexbox</title>
+
+  <style>
+
+    body {
+      font-family: Arial;
+      background: #1a1a2e;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #e0c97f;
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .subtitulo {
+      color: #aaa;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .explicacion {
+      background: #16213e;
+      border-left: 4px solid #e0c97f;
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .explicacion h3 {
+      color: #e0c97f;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .explicacion p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .explicacion code {
+      background: #0f3460;
+      color: #e0c97f;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .foto-card {
+      width: 180px;
+      background: #16213e;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e0c97f33;
+      transition: transform 0.3s,
+                  box-shadow 0.3s,
+                  border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .foto-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(224,201,127,0.25);
+      border-color: #e0c97f;
+    }
+
+    .foto-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .foto-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .foto-info {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .foto-info h3 {
+      color: #e0c97f;
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .foto-info span {
+      color: #666;
+      font-size: 11px;
+    }
+
+    .comparacion {
+      max-width: 800px;
+      margin: 40px auto 0;
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .comparacion th {
+      background: #0f3460;
+      color: #e0c97f;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .comparacion td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #ffffff11;
+      color: #aaa;
+      vertical-align: top;
+    }
+
+    .comparacion tr:nth-child(even) {
+      background: #16213e;
+    }
+
+    .comparacion tr:nth-child(odd) {
+      background: #0d1b2a;
+    }
+
+    .si {
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    .no {
+      color: #e74c3c;
+    }
+
+    .titulo-tabla {
+      color: #e0c97f;
+      text-align: center;
+      font-size: 18px;
+      margin: 40px 0 16px;
+      letter-spacing: 1px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>🖼 Mi Galería de Fotos</h1>
+  <h2>nombre: Zambrano Palacios Jandry</h2>
+  <p class="subtitulo">
+    Diseñada con <strong style="color:#e0c97f">Flexbox</strong>
+    — las fotos se acomodan solas
+  </p>
+
+  <div class="explicacion">
+    <h3>📌 ¿Cómo funciona Flexbox aquí?</h3>
+    <p>
+      El contenedor <code>.galeria</code> tiene
+      <code>display: flex</code> que activa el sistema flexible.
+      Con <code>flex-wrap: wrap</code> las tarjetas pasan
+      automáticamente a la siguiente línea cuando no caben.
+      Con <code>justify-content: center</code> todas las
+      tarjetas quedan centradas.
+      Con <code>gap: 20px</code> hay espacio entre cada foto.
+    </p>
+  </div>
+
+  <div class="galeria">
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=1" alt="Naturaleza">
+      <div class="foto-info">
+        <h3>Naturaleza</h3>
+        <span>Foto 01</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=2" alt="Ciudad">
+      <div class="foto-info">
+        <h3>Ciudad</h3>
+        <span>Foto 02</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=3" alt="Arquitectura">
+      <div class="foto-info">
+        <h3>Arquitectura</h3>
+        <span>Foto 03</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=4" alt="Animales">
+      <div class="foto-info">
+        <h3>Animales</h3>
+        <span>Foto 04</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=5" alt="Tecnología">
+      <div class="foto-info">
+        <h3>Tecnología</h3>
+        <span>Foto 05</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=6" alt="Viajes">
+      <div class="foto-info">
+        <h3>Viajes</h3>
+        <span>Foto 06</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=7" alt="Arte">
+      <div class="foto-info">
+        <h3>Arte</h3>
+        <span>Foto 07</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=8" alt="Deportes">
+      <div class="foto-info">
+        <h3>Deportes</h3>
+        <span>Foto 08</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=9" alt="Gastronomía">
+      <div class="foto-info">
+        <h3>Gastronomía</h3>
+        <span>Foto 09</span>
+      </div>
+    </div>
+
+    <div class="foto-card">
+      <img src="https://picsum.photos/180/130?random=10" alt="Paisajes">
+      <div class="foto-info">
+        <h3>Paisajes</h3>
+        <span>Foto 10</span>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="titulo-tabla">⚖️ Float vs Flexbox</h2>
+
+  <table class="comparacion">
+    <tr>
+      <th>Característica</th>
+      <th>Float (Ejercicio 5)</th>
+      <th>Flexbox (Ejercicio 6)</th>
+    </tr>
+    <tr>
+      <td>¿Cómo se activa?</td>
+      <td><code style="color:#e0c97f">float: left</code></td>
+      <td><code style="color:#e0c97f">display: flex</code></td>
+    </tr>
+    <tr>
+      <td>¿Necesita clearfix?</td>
+      <td class="no">✗ Sí necesita</td>
+      <td class="si">✓ No necesita</td>
+    </tr>
+    <tr>
+      <td>¿Centra fácil?</td>
+      <td class="no">✗ Es complicado</td>
+      <td class="si">✓ justify-content: center</td>
+    </tr>
+    <tr>
+      <td>¿Espacio entre elementos?</td>
+      <td class="no">✗ Usa margin manual</td>
+      <td class="si">✓ Solo con gap</td>
+    </tr>
+    <tr>
+      <td>¿Es moderno?</td>
+      <td class="no">✗ Técnica antigua</td>
+      <td class="si">✓ Técnica moderna</td>
+    </tr>
+    <tr>
+      <td>¿Para qué se usa hoy?</td>
+      <td>Casos muy específicos</td>
+      <td>Layouts y galerías</td>
+    </tr>
+  </table>
+
+</body>
+</html>

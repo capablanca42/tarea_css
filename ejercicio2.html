@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selector descendiente</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f2f5;
+    padding:40px;
+}
+
+h1{
+    color:#a1a12e;
+    margin-bottom:20px;
+}
+
+.caja{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    line-height:2.5;
+}
+
+/* Selector descendiente */
+.caja em{
+    color:white;
+    font-style: italic;
+    background-color: #2e7d32;
+    padding:3px 8px;
+    border-radius:4px;
+}
+
+table{
+    margin-top:30px;
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#a1a12e;
+    color:#fff;
+    padding:10px;
+    text-align:left;
+}
+
+td{
+    padding:10px;
+    border-top:1px solid #ddd;
+}
+
+code{
+    background:#eee;
+    padding:2px 6px;
+    border-radius:4px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Selector descendiente</h1>
+
+<p style="color:#555; margin-bottom:20px;">
+Los dos <em>em</em> se ven afectados porque ambos son descendientes del div.
+</p>
+
+<div class="caja">
+    <em>Importante:</em>
+    <p>
+        toma en cuenta lo siguiente:
+        <em>esto es fundamental</em>
+        para el examen
+    </p>
+</div>
+
+<table>
+    <tr>
+        <th>Selector</th>
+        <th>¿Qué afecta?</th>
+        <th>Ejemplo</th>
+    </tr>
+
+    <tr>
+        <td><code>div em</code></td>
+        <td>Todos los em dentro del div (descendientes)</td>
+        <td>Ejercicio 1</td>
+    </tr>
+
+    <tr>
+        <td><code>p &gt; em</code></td>
+        <td>Solo el em hijo directo de p</td>
+        <td>Ejercicio 2</td>
+    </tr>
+</table>
+
+</body>
+</html>

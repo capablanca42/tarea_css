@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hermano Adyacente</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f2f5;
+    padding: 40px;
+}
+
+h1{
+    color: #1a1a2e;
+    margin-bottom: 20px;
+}
+
+.caja{
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    line-height: 2;
+}
+
+/* SELECTOR HERMANO ADYACENTE */
+
+p + em{
+
+    color: green;
+    font-weight: bold;
+    text-decoration: underline;
+    display: block;
+    margin: 8px 0;
+
+}
+
+.caja p{
+
+    background: #FFF3CD;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 4px solid #ffc107;
+
+}
+
+.etiqueta-si{
+
+    display: inline-block;
+    background: #d4edda;
+    color: #155724;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: normal;
+
+}
+
+.etiqueta-no{
+
+    display: inline-block;
+    background: #f8d7da;
+    color: #721c24;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: normal;
+
+}
+h2{
+    display: inline-block;
+    background: rgb(128, 137, 219);
+    font-size: 11px;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-left: 8px;
+    font-weight:normal;
+}
+
+.info{
+
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Selector Hermano Adyacente</h1>
+<h2>nombre:Zambrano Palacios Jandry.</h2>
+<p style="color:#555; margin-bottom:20px;">
+
+Solo el <strong>primer em</strong> después del párrafo
+se ve afectado. El segundo queda sin cambios.
+
+</p>
+
+<div class="caja">
+
+    <p>Este es  un párrafo introductorio.</p>
+
+    <em>
+        Este mensaje es importante y aparece justo después del párrafo.
+        <span class="etiqueta-si">✓ adyacente</span>
+    </em>
+
+    <em>
+        Este otro mensaje no se afecta.
+        <span class="etiqueta-no">✗ no es adyacente</span>
+    </em>
+
+</div>
+
+<div class="info">
+
+<p style="font-weight:bold; color:#1a1a2e; margin-bottom:12px;">
+
+¿Qué significa “Hermanos”?
+
+</p>
+
+<p style="color:#555; line-height:1.8; font-size:14px;">
+
+Dos elementos son <strong>hermanos</strong> cuando tienen el mismo padre
+(el mismo contenedor).
+
+<br><br>
+
+El selector:
+
+<code style="background:#e8f4f8; padding:2px 6px; border-radius:4px;">
+p + em
+</code>
+
+selecciona únicamente el elemento <strong>em</strong>
+que aparece inmediatamente después de un <strong>p</strong>.
+
+<br><br>
+
+El segundo <strong>em</strong> también es hermano,
+pero ya no es adyacente porque no está inmediatamente después del párrafo.
+
+</p>
+
+</div>
+
+</body>
+
+</html>

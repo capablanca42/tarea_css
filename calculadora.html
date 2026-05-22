@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora Digital</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+h1{
+    color: #e0c97f;
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+h2{
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.explicacion{
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: #16213e;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border-left: 4px solid #e0c97f;
+    max-width: 400px;
+}
+
+.calculadora{
+    background: #16213e;
+    border-radius: 20px;
+    padding: 24px;
+    width: 280px;
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    0 0 0 1px #e0c97f33;
+}
+
+.calc-marca{
+    color: #e0c97f;
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.pantalla{
+    background: #0a0a1a;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #e0c97f22;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.pantalla-mini{
+    font-size: 14px;
+    color: #666;
+    min-height: 20px;
+    font-family: 'Courier New', monospace;
+}
+
+.pantalla-numero{
+    font-size: 36px;
+    color: #e0c97f;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+/* BOTONES */
+
+.botones{
+    overflow: hidden;
+}
+
+.btn{
+    float: left;
+    width: 56px;
+    height: 56px;
+    margin: 4px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn:hover{
+    filter: brightness(1.3);
+    transform: scale(1.06);
+}
+
+.btn:active{
+    transform: scale(0.94);
+}
+
+/* COLORES */
+
+.btn-num{
+    background: #0f3460;
+    color: white;
+}
+
+.btn-op{
+    background: #e67e22;
+    color: white;
+}
+
+.btn-igual{
+    background: #27ae60;
+    color: white;
+    width: 120px;
+}
+
+.btn-clear{
+    background: #c0392b;
+    color: white;
+}
+
+.btn-esp{
+    background: #2c3e50;
+    color: #e0c97f;
+}
+
+/* INFO */
+
+.info-float{
+    margin-top: 30px;
+    background: #16213e;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.info-float h3{
+    color: #e0c97f;
+    margin-bottom: 12px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.info-float p{
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.info-float code{
+    background: #0f3460;
+    color: #e0c97f;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Calculadora con Float</h1>
+
+<h2>Nombre: Zambrano Palacios Jandry</h2>
+
+<div class="explicacion">
+
+<strong style="color:#e0c97f;">float:left</strong>
+
+hace que cada botón flote a la izquierda y se acomode automáticamente en filas.
+
+</div>
+
+<div class="calculadora">
+
+<div class="calc-marca">
+Calculadora Pro
+</div>
+
+<div class="pantalla">
+
+<div class="pantalla-mini" id="mini"></div>
+
+<div class="pantalla-numero" id="display">
+0
+</div>
+
+</div>
+
+<div class="botones">
+
+<button class="btn btn-clear"
+onclick="accion('clear')">
+AC
+</button>
+
+<button class="btn btn-esp"
+onclick="accion('signo')">
++/-
+</button>
+
+<button class="btn btn-op"
+onclick="accion('op','÷')">
+÷
+</button>
+
+<button class="btn btn-op"
+onclick="accion('op','×')">
+×
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','7')">
+7
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','8')">
+8
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','9')">
+9
+</button>
+
+<button class="btn btn-op"
+onclick="accion('op','-')">
+-
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','4')">
+4
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','5')">
+5
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','6')">
+6
+</button>
+
+<button class="btn btn-op"
+onclick="accion('op','+')">
++
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','1')">
+1
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','2')">
+2
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','3')">
+3
+</button>
+
+<button class="btn btn-igual"
+onclick="accion('igual')">
+=
+</button>
+
+<button class="btn btn-num"
+onclick="accion('num','0')">
+0
+</button>
+
+<button class="btn btn-esp"
+onclick="accion('punto')">
+.
+</button>
+
+</div>
+
+</div>
+
+<div class="info-float">
+
+<h3>¿Cómo funciona float aquí?</h3>
+
+<p>
+
+Cada botón tiene <code>float:left</code>
+que los hace flotar y alinearse en filas automáticamente.
+
+<br><br>
+
+El contenedor <code>.botones</code> tiene
+<code>overflow:hidden</code> como clearfix
+para evitar que colapse.
+
+<br><br>
+
+Los botones de doble ancho como
+<code>=</code>
+tienen <code>width:120px</code>.
+
+</p>
+
+</div>
+
+<script>
+
+let actual = '0';
+let anterior = '';
+let op = '';
+let esperar = false;
+
+function accion(tipo, valor){
+
+    const disp = document.getElementById('display');
+    const mini = document.getElementById('mini');
+
+    if(tipo === 'num'){
+
+        if(esperar){
+            actual = valor;
+            esperar = false;
+        }else{
+            actual = actual === '0'
+            ? valor
+            : actual + valor;
+        }
+    }
+
+    else if(tipo === 'punto'){
+
+        if(!actual.includes('.')){
+            actual += '.';
+        }
+
+    }
+
+    else if(tipo === 'op'){
+
+        if(op && !esperar){
+            actual = String(calcular());
+        }
+
+        anterior = actual;
+        op = valor;
+        esperar = true;
+
+        mini.textContent = anterior + ' ' + op;
+    }
+
+    else if(tipo === 'igual'){
+
+        if(op){
+
+            const res = calcular();
+
+            mini.textContent =
+            anterior + ' ' + op + ' ' + actual + ' =';
+
+            actual = String(res);
+
+            op = '';
+            esperar = false;
+        }
+    }
+
+    else if(tipo === 'clear'){
+
+        actual = '0';
+        anterior = '';
+        op = '';
+        esperar = false;
+        mini.textContent = '';
+
+    }
+
+    else if(tipo === 'signo'){
+
+        actual = String(parseFloat(actual) * -1);
+
+    }
+
+    disp.textContent = actual;
+}
+
+/* CALCULOS */
+
+function calcular(){
+
+    const a = parseFloat(anterior);
+    const b = parseFloat(actual);
+
+    if(op === '+') return a + b;
+    if(op === '-') return a - b;
+    if(op === '×') return a * b;
+
+    if(op === '÷'){
+
+        if(b === 0) return 'Error';
+
+        return a / b;
+    }
+
+    return b;
+}
+
+</script>
+
+</body>
+
+</html>

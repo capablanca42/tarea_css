@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ejercicio 1 - Selector Hijo</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f2f5;
+    padding: 40px;
+}
+
+h1{
+    color: #1a1a2e;
+    margin-bottom: 20px;
+}
+
+/* Caja principal */
+
+div{
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    line-height: 2;
+}
+
+/* Estilo general para todos los em */
+
+em{
+    background: rgb(0, 113, 128);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: white;
+    font-style: normal;
+}
+
+/* Selector hijo */
+
+p > em{
+
+    color: rgb(240, 240, 209);
+    font-weight: bold;
+    font-size: 20px;
+    text-transform: uppercase;
+    background: rgb(121, 120, 206);
+
+}
+
+h2{
+    color: White;
+    font-weight: bold;
+    font-size: 20px;
+    text-transform: uppercase;
+    background:rgb(198, 101, 228);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Selector Hijo &gt;</h1>
+<h2>nombre: Zambrano palacios jandry.</h2>
+
+<div>
+
+    <em>Importante:</em>
+
+    <p>
+
+        Toma en cuenta lo siguiente:
+
+        <br>
+
+        <em>Esto es muy importante</em>
+
+        para el examen.
+
+    </p>
+
+</div>
+
+</body>
+
+</html>
